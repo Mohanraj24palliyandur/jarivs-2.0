@@ -1,0 +1,116 @@
+# Internship Engine Configuration
+# Safe, high-ROI sources: official ATS JSON APIs, RSS/Atom feeds, and local manual JDs.
+# Zero portal scraping or browser bots.
+
+filters:
+  # Must match at least one intern/student signal in title or description (unless from an intern-specific feed)
+  intern_keywords:
+    - intern
+    - internship
+    - trainee
+    - apprentice
+    - co-op
+    - coop
+    - student
+    - summer 2026
+    - summer 2027
+    - winter 2026
+    - winter 2027
+
+  # Roles containing these in the title are skipped immediately
+  exclude_title_keywords:
+    - senior
+    - staff
+    - principal
+    - lead
+    - manager
+    - director
+    - vp
+    - head of
+    - architect
+    - iii
+    - iv
+
+  # Broad target roles (used for relevance boost)
+  target_roles:
+    - software
+    - full stack
+    - fullstack
+    - full-stack
+    - backend
+    - frontend
+    - web developer
+    - python
+    - java
+    - node
+    - react
+    - developer
+    - engineer
+
+  # Optional location filter (leave empty [] to allow all locations, or list preferred keywords)
+  preferred_locations:
+    - remote
+    - india
+    - bengaluru
+    - bangalore
+    - hyderabad
+    - pune
+    - delhi
+    - ncr
+    - gurgaon
+    - noida
+    - chennai
+    - mumbai
+
+  # Freshness & Ghost-job controls
+  max_age_days: 7
+  fresh_boost_hours: 48
+  min_fit_score: 0.15
+  top_n_shortlist: 5
+
+# Add real company ATS boards or RSS feeds here.
+# Supported types:
+#   - remotive:   category (public Remotive JSON API, e.g. software-dev)
+#   - arbeitnow:  public Arbeitnow JSON job board API
+#   - greenhouse: board_token (from https://boards.greenhouse.io/<board_token>)
+#   - lever:      company_slug (from https://jobs.lever.co/<company_slug>)
+#   - ashby:      board_name (from https://jobs.ashbyhq.com/<board_name>)
+#   - rss:        url (any RSS 2.0 or Atom feed URL)
+#   - manual_dir: path (drop .txt / .md JDs from Internshala, LinkedIn, Wellfound here)
+sources:
+  - name: Manual JD Drop-in
+    type: manual_dir
+    path: manual_jds
+    enabled: true
+
+  - name: Remotive Software Dev
+    type: remotive
+    category: software-dev
+    enabled: true
+
+  - name: Arbeitnow
+    type: arbeitnow
+    enabled: true
+
+  - name: Razorpay
+    type: greenhouse
+    board_token: razorpaysoftwareprivatelimited
+    enabled: true
+
+  # Additional Greenhouse / Lever / Ashby boards (uncomment or add companies you target)
+  # - name: Stripe
+  #   type: greenhouse
+  #   board_token: stripe
+  #   enabled: true
+
+  # Example Lever boards
+  # - name: Cred
+  #   type: lever
+  #   company_slug: cred
+  #   enabled: false
+
+  # Example Ashby boards
+  # - name: Linear
+  #   type: ashby
+  #   board_name: linear
+  #   enabled: false

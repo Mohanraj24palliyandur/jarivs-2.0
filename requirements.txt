@@ -1,0 +1,27 @@
+# J.A.R.V.I.S. runtime dependencies
+# Install with:  pip install -r requirements.txt
+#
+# The previous version of this file listed almost everything as a comment,
+# so a fresh `pip install -r requirements.txt` produced a non-working app.
+
+# --- Core ---------------------------------------------------------------
+requests>=2.31.0
+psutil>=5.9.0
+numpy>=1.26.0
+python-dotenv>=1.0.0
+
+# --- Voice --------------------------------------------------------------
+sounddevice>=0.4.6
+faster-whisper>=1.0.0
+edge-tts>=6.1.9
+pygame>=2.5.0
+
+# --- Desktop GUI --------------------------------------------------------
+PySide6>=6.5.0
+
+# --- Web search ---------------------------------------------------------
+ddgs>=9.0.0
+
+# --- LeetCode / desktop automation (optional but recommended) -----------
+pyperclip>=1.8.2
+pyautogui>=0.9.54

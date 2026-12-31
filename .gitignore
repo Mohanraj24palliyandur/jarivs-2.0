@@ -1,0 +1,53 @@
+# --- Python ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+
+# --- Test / lint caches ------------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# --- Runtime artifacts -------------------------------------------------
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.log
+*.mp3
+
+# --- Bundled binaries (re-download separately) -------------------------
+bin/
+
+# --- Internship engine personal / generated runtime data ---------------
+internship-engine/builds/
+internship-engine/logs/
+internship-engine/snapshots/
+internship-engine/data/master_resume.json
+internship-engine/data/seen_jobs.sqlite
+internship-engine/data/tracker.csv
+schedule.env
+
+# --- Local model / voice data ------------------------------------------
+model/
+
+# --- Secrets & local overrides -----------------------------------------
+.env
+.env.local
+
+# --- OS ----------------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store

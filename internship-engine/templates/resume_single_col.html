@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    font-family: "Helvetica", "Arial", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.32;
+    color: #111111;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 6pt;
+    border-bottom: 1.2pt solid #1f2937;
+    padding-bottom: 5pt;
+  }
+  .name {
+    font-size: 16pt;
+    font-weight: bold;
+    letter-spacing: 0.4pt;
+    color: #0f172a;
+    margin: 0 0 2pt 0;
+  }
+  .headline {
+    font-size: 9pt;
+    color: #334155;
+    margin: 0 0 3pt 0;
+  }
+  .contact {
+    font-size: 8.5pt;
+    color: #1e293b;
+    margin: 0;
+  }
+  h2 {
+    font-size: 10pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+    color: #0f172a;
+    border-bottom: 0.8pt solid #94a3b8;
+    margin: 7pt 0 3.5pt 0;
+    padding-bottom: 1.5pt;
+  }
+  p {
+    margin: 0 0 2.5pt 0;
+  }
+  ul {
+    margin: 1.5pt 0 4pt 13pt;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 1.8pt;
+  }
+  .item-head {
+    font-weight: bold;
+    color: #0f172a;
+    margin: 3pt 0 1pt 0;
+  }
+  .item-sub {
+    font-weight: normal;
+    color: #334155;
+    font-size: 8.8pt;
+  }
+  .skill-line {
+    margin: 1.5pt 0;
+  }
+  .skill-cat {
+    font-weight: bold;
+    color: #0f172a;
+  }
+  .matched {
+    font-weight: bold;
+    color: #0f172a;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="name">{{ basics.name }}</div>
+    {% if headline %}<div class="headline">{{ headline }}</div>{% endif %}
+    <div class="contact">{{ contact_line }}</div>
+  </div>
+
+  <h2>Education</h2>
+  {% for edu in education %}
+  <div class="item-head">{{ edu.degree }} — {{ edu.institution }} <span class="item-sub">({{ edu.graduation }}{% if edu.gpa %}, GPA: {{ edu.gpa }}{% endif %})</span></div>
+  {% if edu.coursework_line %}
+  <p><span class="skill-cat">Relevant Coursework:</span> {{ edu.coursework_line }}</p>
+  {% endif %}
+  {% endfor %}
+
+  <h2>Technical Skills</h2>
+  {% for group in skill_groups %}
+  <p class="skill-line"><span class="skill-cat">{{ group.category }}:</span>
+    {%- for item in group['items'] -%}
+      {%- if item.matched %}<span class="matched">{{ item.name }}</span>{% else %}{{ item.name }}{% endif -%}
+      {%- if not loop.last %}, {% endif -%}
+    {%- endfor -%}
+  </p>
+  {% endfor %}
+
+  <h2>Projects</h2>
+  {% for proj in projects %}
+  <div class="item-head">{{ proj.name }} <span class="item-sub">| {{ proj.tech_line }}{% if proj.url %} | {{ proj.url }}{% endif %}</span></div>
+  <ul>
+    {% for b in proj.bullets %}
+    <li>{{ b }}</li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+
+  {% if experience %}
+  <h2>Experience & Leadership</h2>
+  {% for exp in experience %}
+  <div class="item-head">{{ exp.role }} — {{ exp.organization }} <span class="item-sub">({{ exp.period }})</span></div>
+  <ul>
+    {% for b in exp.bullets %}
+    <li>{{ b }}</li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  {% endif %}
+
+  {% if achievements %}
+  <h2>Achievements</h2>
+  <ul>
+    {% for ach in achievements %}
+    <li>{{ ach }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</body>
+</html>
